@@ -694,6 +694,7 @@ async function newVersion() {
       document.dispatchEvent(new Event('visibilitychange'));
     });
   await page.click('#ask [data-lang="3"]');
+  await page.click('#moveNotice [data-close]');
   await goTo(page, 'interessen');
   await page.fill('#data', 'halb');
   await leave();

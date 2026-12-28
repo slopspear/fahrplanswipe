@@ -110,6 +110,40 @@ $('dialog').addEventListener('close', () => {
   if (!$('dialog').open && $('ask') && !option('lang')) setOption('lang', 3);
 });
 
+// Hinweis auf die neue Adresse, von allein nur einmal je Gerät. Liegt gerade ein Dialog offen, dann nach ihm
+const NEW_ADDRESS = 'https://slopspear.github.io/fahrplanswipe/';
+let moveNoticeDue = false;
+function showMoveOnce() {
+  if (!moveNoticeDue || $('dialog').open) return;
+  moveNoticeDue = false;
+  writeLocal(KEY + '-umzug', '1');
+  openMoveNotice();
+}
+function openMoveNotice() {
+  openDialog(
+    `<article class="card" id="moveNotice">
+      <header><h2 tabindex="-1" id="dialogTitle" autofocus>${th('newHome.title')}</h2></header>
+      <div class="note">
+        <p>${th('newHome.intro')}</p>
+        <ol>
+          <li>${th('newHome.copy')}</li>
+          <li>${th('newHome.open')}</li>
+          <li>${th('newHome.paste')}</li>
+        </ol>
+        <p>${th('newHome.shifts')}</p>
+      </div>
+      <textarea id="moveData" rows="2" readonly hidden aria-label="${th('newHome.data')}"></textarea>
+      <div class="buttons">
+        <button id="moveCopy">${th('move.copy')}</button>
+        <a class="btn" href="${NEW_ADDRESS}" target="_blank" rel="noopener">${th('newHome.link')}</a>
+        <button data-close>${th('newHome.stay')}</button>
+      </div>
+    </article>`,
+    '#moveOpen',
+  );
+}
+$('dialog').addEventListener('close', showMoveOnce);
+
 // ---- Ereignisse ----
 
 // Knöpfe nach id, alle übrigen nach ihrem data-Attribut
@@ -135,7 +169,9 @@ const BUTTONS = {
   },
   engelPaste: pasteShifts,
   engelRemove: removeShifts,
-  copy: copyData,
+  copy: () => copyData($('data')),
+  moveCopy: () => copyData($('moveData')),
+  moveOpen: openMoveNotice,
   paste: pasteData,
 };
 const ACTIONS = {
@@ -263,7 +299,11 @@ async function start() {
     console.warn('Abgleich nicht verfügbar', e);
   });
   const patience = new Promise(resolve => setTimeout(resolve, 3000));
-  Promise.race([firstSync, patience]).then(askTalkLanguage);
+  Promise.race([firstSync, patience]).then(() => {
+    askTalkLanguage();
+    moveNoticeDue = !readLocal(KEY + '-umzug');
+    showMoveOnce();
+  });
   tick();
   setInterval(tick, TICK_MS);
   document.addEventListener('visibilitychange', () => document.hidden || tick());

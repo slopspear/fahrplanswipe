@@ -519,6 +519,8 @@ details > div {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   min-height: 44px;
   padding: 0 12px;
   border: 2px solid var(--acc);
@@ -787,21 +789,22 @@ dialog:has(.duel) {
   }
 }
 
-/* Frage nach der Sprache der Vorträge */
-dialog:has(#ask) {
+/* Frage nach der Sprache der Vorträge, Hinweis auf den Umzug */
+dialog:has(#ask, #moveNotice) {
   height: auto;
 }
 
-#ask {
+:is(#ask, #moveNotice) {
   position: relative;
   inset: auto;
 }
 
-#ask .note {
+:is(#ask, #moveNotice) .note {
   margin: 12px 16px 0;
+  overflow-wrap: anywhere;
 }
 
-#ask .buttons button {
+:is(#ask, #moveNotice) .buttons > * {
   flex: 1 1 40%;
 }
 

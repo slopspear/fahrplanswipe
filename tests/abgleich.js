@@ -130,6 +130,7 @@ async function insideFrame() {
   await page.goto(BASE_URL + 'rahmen.html');
   const frame = page.frames()[1];
   await frame.waitForSelector('#plan h1');
+  await frame.click('#moveNotice [data-close]');
   await frame.click('#ics');
   await page.waitForTimeout(300);
 

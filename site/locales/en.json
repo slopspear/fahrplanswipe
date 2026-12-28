@@ -186,6 +186,18 @@
     "done_one": "Imported, now {{count}} rating.",
     "done_other": "Imported, now {{count}} ratings."
   },
+  "newHome": {
+    "title": "The app has moved",
+    "intro": "New versions are only available at slopspear.github.io/fahrplanswipe. You can keep using the app here as before.",
+    "copy": "Tap “Copy my data” here.",
+    "open": "Open the new app.",
+    "paste": "Paste and import the data there, at the bottom of “Interests”.",
+    "shifts": "Your ratings and switches come along. Add your angel shifts again in the new app.",
+    "data": "My data",
+    "link": "Open the new app",
+    "stay": "Stay here",
+    "button": "Move to the new address"
+  },
   "privacy": {
     "title": "Privacy",
     "website": "Ratings, settings and angel shifts stay in this browser. The app gets the schedule directly from the CCC (api.events.ccc.de) when you first open it and about every two hours after that. The CCC learns your IP address when this happens, and so does the operator of the web server. For addresses on github.io that is GitHub.",

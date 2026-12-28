@@ -145,14 +145,16 @@ function addKeyword(value) {
   say(switchLabel(key));
 }
 
-async function copyData() {
+// field: nimmt die Daten auf, wenn die Zwischenablage gesperrt ist
+async function copyData(field) {
   const data = JSON.stringify(votes);
   try {
     await navigator.clipboard.writeText(data);
     toast(tr('move.copied'));
   } catch {
-    $('data').value = data;
-    $('data').select();
+    field.hidden = false;
+    field.value = data;
+    field.select();
     toast(tr('move.byHand'));
   }
 }

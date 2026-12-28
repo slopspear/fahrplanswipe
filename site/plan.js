@@ -256,6 +256,7 @@ function planSettings(plan) {
           <span id="hurdleText" aria-hidden="true">${esc(hurdleText(plan))}</span>
         </div>
         <p class="note" id="hurdleNote">${th('plan.hurdleNote')}</p>
+        <div class="controls"><button id="moveOpen">${th('newHome.button')}</button></div>
       </div>
     </details>`;
 }

@@ -186,6 +186,18 @@
     "done_one": "Übernommen, jetzt {{count}} Bewertung.",
     "done_other": "Übernommen, jetzt {{count}} Bewertungen."
   },
+  "newHome": {
+    "title": "Die App ist umgezogen",
+    "intro": "Neue Versionen gibt es nur noch unter slopspear.github.io/fahrplanswipe. Hier kannst du die App weiter benutzen wie bisher.",
+    "copy": "Hier „Meine Daten kopieren“ antippen.",
+    "open": "Die neue App öffnen.",
+    "paste": "Dort unter „Interessen“ ganz unten einfügen und übernehmen.",
+    "shifts": "Bewertungen und Schalter kommen mit. Engelschichten trägst du in der neuen App noch einmal ein.",
+    "data": "Meine Daten",
+    "link": "Neue App öffnen",
+    "stay": "Hier weitermachen",
+    "button": "Umzug zur neuen Adresse"
+  },
   "privacy": {
     "title": "Datenschutz",
     "website": "Bewertungen, Einstellungen und Engelschichten bleiben in diesem Browser. Den Fahrplan holt die App beim ersten Öffnen und danach etwa alle zwei Stunden direkt vom CCC (api.events.ccc.de). Dabei erfährt der CCC deine IP-Adresse, ebenso der Betreiber des Webservers, bei Adressen auf github.io ist das GitHub.",

@@ -37,7 +37,8 @@ async function run(parts) {
 const newContext = options =>
   browser.newContext({locale: 'de-DE', viewport: {width: 390, height: 780}, serviceWorkers: 'block', ...options});
 
-// votes: gespeicherte Bewertungen, die Frage nach der Vortragssprache gilt als beantwortet
+// votes: gespeicherte Bewertungen, die Frage nach der Vortragssprache gilt als beantwortet,
+// der Hinweis auf den Umzug als gesehen
 // schedule: Fahrplan auf dem Gerät, schon so alt, dass die App sofort einen neuen abruft. null: erster Besuch
 // storage: weitere Einträge {'-engel': '…'}, respond: Antwort auf den Abruf des Fahrplans (Text, Statuscode oder null)
 // prepare: weitere Vorbereitung am Kontext, init: Skript vor dem Start der Seite
@@ -56,7 +57,7 @@ async function openApp({
   await context.route(/^https:/, route => fulfillSchedule(route, respond(route.request())));
   await prepare?.(context);
   await context.clock.install({time: START * 1000});
-  const entries = {'': JSON.stringify({'#lang': [3, 1], ...votes}), ...storage};
+  const entries = {'': JSON.stringify({'#lang': [3, 1], ...votes}), '-umzug': '1', ...storage};
   await context.addInitScript(
     ([key, entries]) => {
       if (localStorage.getItem(key)) return; // nur beim ersten Start
