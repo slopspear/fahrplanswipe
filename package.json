@@ -1,0 +1,22 @@
+{
+  "name": "fahrplanswipe",
+  "description": "Swipe through the talks of 40C3 and build your own schedule",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "start": "python3 -m http.server 8123 -d site",
+    "test": "node test.js",
+    "test:basic": "node tests/grundablauf.js",
+    "test:browser": "failed=0; for test in tests/*.js; do echo $test; node $test || failed=1; done; exit $failed"
+  },
+  "devDependencies": {
+    "axe-core": "^4",
+    "playwright": "^1"
+  },
+  "prettier": {
+    "arrowParens": "avoid",
+    "bracketSpacing": false,
+    "printWidth": 120,
+    "singleQuote": true
+  }
+}

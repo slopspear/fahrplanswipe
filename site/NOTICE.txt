@@ -1,0 +1,10 @@
+40C3 Fahrplan-Swipe
+
+The license in LICENSE.txt covers the code of this app. It does not cover:
+
+- the schedule of 40C3, which belongs to the CCC and the speakers. It is not included, the app loads it from
+  https://api.events.ccc.de/congress/2026/schedule.json
+- jersey-10.woff2, hack-400.woff2, hack-700.woff2: see font-lizenzen.txt
+- i18next.min.js: i18next, MIT license, see i18next-license.txt
+
+Unofficial project, not affiliated with the CCC.
