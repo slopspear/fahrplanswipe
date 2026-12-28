@@ -1,5 +1,5 @@
 // Mein Fahrplan: Aufbau, Suche, verlegte Vorträge, „Läuft gerade“, leerer Plan
-const {START, check, end, focused, goTo, isSingle, openApp} = require('./lib/browser');
+const {START, check, checkAxe, end, focused, goTo, isSingle, openApp} = require('./lib/browser');
 const {readVotes, run, screenshot, storeSchedule, stored, talks} = require('./lib/browser');
 
 const short = talks.filter(talk => talk.track && isSingle(talk) && talk.min < 90);
@@ -151,7 +151,35 @@ async function emptyPlan() {
   check('Karte leer', (await page.textContent('#deck')).includes('keine weiteren Vorträge für dich'));
 }
 
+// Auf der Karte, im Plan und in der Gegenüberstellung
+async function notRecorded() {
+  const tagged = short.filter(talk => talk.norec);
+  const pairs = tagged.flatMap(a => short.filter(b => !b.norec && b.ts === a.ts).map(b => [a, b]));
+  const [live, recorded] = pairs[0];
+  for (const colorScheme of ['dark', 'light']) {
+    const page = await openApp({votes: {...stored(live, 1), ...stored(recorded, 1)}, hash: '#plan', colorScheme});
+    const rowOf = talk => page.locator('.row', {has: page.locator(`[data-open="${talk.id}"]`)});
+    check('Zeile markiert', (await rowOf(live).locator('.norec').textContent()) === 'Nicht aufgezeichnet');
+    check('Aufgezeichnetes ohne Markierung', !(await rowOf(recorded).locator('.norec').count()));
+    await rowOf(live).scrollIntoViewIfNeeded();
+    await screenshot(page, 'norec-plan-' + colorScheme);
+    await page
+      .locator('.clash', {has: rowOf(live)})
+      .locator('[data-compare]')
+      .click();
+    check('Gegenüberstellung: eine Seite markiert', (await page.locator('.duel .norec').count()) === 1);
+    await checkAxe(page, 'Gegenüberstellung ' + colorScheme);
+    await screenshot(page, 'norec-vergleich-' + colorScheme);
+    await page.keyboard.press('Escape');
+    await page.click(`[data-open="${live.id}"]`);
+    check('Karte markiert', await page.isVisible('#dialog header .norec'));
+    await checkAxe(page, 'Karte ' + colorScheme);
+    await screenshot(page, 'norec-karte-' + colorScheme);
+  }
+}
+
 run({
+  'Ohne Aufzeichnung': notRecorded,
   Aufbau: layout,
   Suche: search,
   Verlegt: movedTalks,

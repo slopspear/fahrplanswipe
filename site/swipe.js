@@ -24,6 +24,7 @@ function talkHeader(talk, headingAttributes) {
       <h2 tabindex="-1" ${headingAttributes} lang="${titleLanguage(talk)}">${esc(talk.t)}</h2>
       ${talk.s ? `<p lang="${subtitleLanguage}">${esc(talk.s)}</p>` : ''}
       <p>${shown.join(', ')}${more}, ${facts.join(', ')}</p>
+      ${talk.norec ? `<p>${norecTag(talk)}</p>` : ''}
     </header>`;
 }
 function talkText(talk) {

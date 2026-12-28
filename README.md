@@ -13,7 +13,8 @@ Unofficial project, not affiliated with the CCC. Schedule data: [events.ccc.de](
 - If a new pick overlaps with an earlier one, the app shows them side by side: keep the new one, the old one or both
 - Gaps in the schedule are filled with matching talks, with an adjustable threshold
 - Switch topics and your own keywords on or off
-- Show talks in German, English or both, including those interpreted into your language. Cards say if a talk is not recorded
+- Show talks in German, English or both, including those interpreted into your language
+- Talks that will not be recorded are marked on cards, in the schedule and when comparing overlaps
 - Search by title, person or room
 - If a talk you picked moves to another time or room, the app tells you
 - Reminders with adjustable lead time while the app is open, otherwise via calendar export

@@ -23,6 +23,9 @@ const TRACK_COLORS = {
 };
 const tintAttribute = talk => (TRACK_COLORS[talk.track] ? ` style="--tint:${TRACK_COLORS[talk.track]}"` : '');
 
+// Nur was der Fahrplan ausdrücklich ausschließt, bei fast der Hälfte der Termine fehlt die Angabe
+const norecTag = talk => (talk.norec ? `<span class="tag norec">${th('talk.notRecorded')}</span>` : '');
+
 // Sprache des Textes (nicht des Vortrags), damit Screenreader ihn richtig aussprechen
 const GERMAN = /\b(der|die|das|und|ist|mit|für|ein|eine|zu|wir|im|von|auf|den|nicht)\b|[äöüß]/gi;
 const ENGLISH = /\b(the|and|of|to|is|with|for|we|you|how|a|on|from|your|this|are)\b/gi;

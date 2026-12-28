@@ -588,6 +588,12 @@ details > div {
   color: var(--dark);
 }
 
+.tag.norec {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
 .row .soon {
   --tint: var(--green);
 }

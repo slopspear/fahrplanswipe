@@ -98,7 +98,8 @@ function comparisonSide(date) {
       ${esc(place)}</p>`;
   if (date.shift) return `${heading}<p><span class="tag">${th('shift.one')}</span></p>`;
   const rating = {rating: ratingText(rate(date)), p: Math.round(probability(model, date) * 100)};
-  return `${heading}<p><span class="tag">${th('clash.fits', rating)}</span></p>
+  return `${heading}${date.norec ? `<p>${norecTag(date)}</p>` : ''}
+    <p><span class="tag">${th('clash.fits', rating)}</span></p>
     <p class="desc" lang="${textLanguage(date.d)}">${esc(date.d.slice(0, 400))}</p>`;
 }
 function timelines(...sides) {

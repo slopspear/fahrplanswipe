@@ -1,5 +1,5 @@
 // Offline-Betrieb. Jede Version hat ihren eigenen, vollständigen Cache: alte und neue Dateien mischen sich nie.
-const VERSION = '884ff3a73c0a'; // setzt release.sh
+const VERSION = '4a897efdd54c'; // setzt release.sh
 const CACHE = 'app-' + VERSION;
 const FILES = [
   './',

@@ -71,7 +71,7 @@ function talkRow(talk, {dated = false, note = '', found = false} = {}) {
       <div>
         ${openButton(talk)}
         <p>${esc(talk.room)}${track}</p>
-        <p>${soonTag(talk)} ${tag} ${movedNote(talk)} ${note}</p>
+        <p>${soonTag(talk)} ${norecTag(talk)} ${tag} ${movedNote(talk)} ${note}</p>
       </div>
       <div class="row-actions">
         ${rating >= 1 ? '' : action(1, ratingText(1))}

@@ -30,15 +30,11 @@ function spokenLanguage(code) {
   }
 }
 
-// „Deutsch“, „Übersetzung: Englisch“, „wird nicht aufgezeichnet“, soweit bekannt
+// „Deutsch“, „Übersetzung: Englisch“, soweit bekannt
 function languageFacts(talk) {
   const names = codes => formatList(codes.map(spokenLanguage).filter(Boolean));
   const interpreted = names(talk.into);
-  return [
-    names(talk.langs),
-    interpreted && tr('talk.interpreted', {languages: interpreted}),
-    talk.norec && tr('talk.notRecorded'),
-  ].filter(Boolean);
+  return [names(talk.langs), interpreted && tr('talk.interpreted', {languages: interpreted})].filter(Boolean);
 }
 
 async function fetchLocale(name) {
